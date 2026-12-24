@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fake News, 1926</title>
+<meta name="claude:search" content="A daily browser game and a weekly crossword for the newsletter 100 Years Late. Players spot the made-up headline among three from a century ago, answer two questions about the true ones, keep a streak and share a score. Looks like newspaper clippings on teal and salmon. Similar to Wordle-style daily puzzles and two truths and a lie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--p:#fff1e8;--s:#ffd3bf;--i:#17120f;--t:#0d565d;--d:#07363b;--y:#ffd034}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--t);color:var(--i);font:17px/1.5 Spectral,Georgia,serif;overflow-x:clip}
+[hidden]{display:none!important}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+header{background:var(--s);overflow:hidden}
+header .w{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:18px}
+header svg{width:clamp(104px,24vw,170px);flex:none;display:block}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,54px)}h2{font-size:clamp(26px,5.4vw,36px)}h3{font-size:22px}
+header p{margin:6px 0 14px}
+nav{display:flex;gap:8px;margin-bottom:-1px}
+button,.b{font:600 17px/1.2 Spectral,Georgia,serif;color:var(--i);background:var(--p);border:2px solid var(--i);border-radius:4px;min-height:46px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+nav button{white-space:nowrap;padding-inline:12px;border-bottom:0;border-radius:6px 6px 0 0;background:transparent}
+nav [aria-selected=true]{background:var(--t);color:#fff;border-color:var(--t)}
+main{color:#fff;padding-block:26px 40px}
+main p{margin:8px 0 16px}
+.o{display:grid;gap:14px;margin:18px 0}
+.c{width:100%;text-align:left;display:block;background:var(--p);color:var(--i);border:0;border-radius:0;padding:18px 18px 20px;font:400 clamp(22px,4.8vw,28px)/1.14 "DM Serif Display",Georgia,serif;box-shadow:5px 5px 0 var(--d);transition:transform .12s}
+.c:nth-child(1){transform:rotate(-.5deg)}.c:nth-child(3){transform:rotate(.5deg)}
+.o.q .c{font:600 18px/1.35 Spectral,Georgia,serif;padding:13px 16px;transform:none}
+@media(hover:hover){.c:not(:disabled):hover{background:var(--y)}}
+.c:disabled{cursor:default}
+.c small{display:block;font:600 15px/1.3 Spectral,Georgia,serif;margin-top:8px}
+.good{background:var(--y)}.bad{background:#e8b9a8}.dim{opacity:.72}
+.v{background:var(--d);padding:16px 18px;margin:0 0 18px}.v p{margin:6px 0 0}.v a{color:var(--s)}
+.go{background:var(--y)}
+.steps{display:flex;gap:6px;margin:0 0 14px;align-items:center;font-size:15px}
+.steps i{width:30px;height:10px;background:#ffffff40}.steps .g{background:var(--y)}.steps .x{background:#e08a72}.steps .n{background:#fff}
+.score{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0}.score div{line-height:1.15}.score b{display:block;font:400 44px/1 "DM Serif Display",Georgia,serif;color:var(--y)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+aside{background:var(--y);color:var(--i);padding:20px;margin:22px 0}aside p{margin:6px 0 12px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.days button{background:transparent;color:#fff;border-color:#ffffff80;font-size:15px;padding:6px 11px}.days [aria-current]{background:#fff;color:var(--i)}
+@media(max-width:380px){nav{gap:4px}nav button{font-size:15px;padding-inline:9px}header .w{gap:4px}h1{font-size:31px}}
+footer{background:var(--i);color:#fff;padding-block:22px 40px;font-size:15px}footer a{color:var(--s)}
+/* crossword */
+.x{display:grid;gap:22px}
+@media(min-width:720px){.x{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.kb,.bar{display:none!important}.wide{max-width:1040px}}
+#g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;background:var(--i);border:3px solid var(--i);width:100%;aspect-ratio:1;touch-action:manipulation;align-self:start}
+#g div{background:var(--i);position:relative}
+#g button{all:unset;box-sizing:border-box;background:#fff;color:var(--i);position:relative;display:grid;place-items:center;font:700 clamp(18px,5.4vw,27px)/1 Spectral,Georgia,serif;cursor:pointer;aspect-ratio:1}
+#g .l{background:var(--s)}#g .on{background:var(--y);box-shadow:inset 0 0 0 3px var(--i)}#g .wr{color:#b3261e;text-decoration:line-through}#g .hn{color:var(--t)}
+#g s{position:absolute;top:2px;left:3px;font:600 11px/1 Spectral,serif;text-decoration:none;color:var(--i)}
+.cl{columns:1}.cl h3{margin:0 0 4px}.cl button{display:block;width:100%;min-height:0;text-align:left;background:none;border:0;color:#fff;font:400 16px/1.35 Spectral,Georgia,serif;padding:6px 8px}
+.cl button.l{background:var(--s);color:var(--i)}.cl button.f{opacity:.65}
+.bar{background:var(--s);color:var(--i);padding:10px 12px;min-height:64px;display:flex;align-items:center;font-weight:600;line-height:1.25}
+.kb{display:grid;gap:6px}.kb div{display:flex;gap:4px;justify-content:center}.kb button{flex:1;max-width:44px;padding:0;min-height:48px;justify-content:center;border:0;font-size:18px}.kb .bk{max-width:64px;font-size:22px}
+#t{font:400 26px/1 "DM Serif Display",serif;color:var(--y)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#pr{display:none}
+@media print{@page{margin:14mm}body{background:#fff}body>*:not(#pr){display:none!important}#pr{display:block;color:#000;font-size:12.5pt;line-height:1.35}#pr h1{font-size:30pt}#pr table{border-collapse:collapse;margin:14px auto 18px}#pr td{width:12.5mm;height:12.5mm;border:1.2px solid #000;font-size:8pt;vertical-align:top;padding:1px 2px;line-height:1}#pr .k{background:#17120f;print-color-adjust:exact;-webkit-print-color-adjust:exact}#pr .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}#pr p{margin:4px 0}}
+</style></head><body>
+<header><div class="w"><div><p style="margin-top:0;font-weight:600">100 Years Late</p><h1 id="ti">Fake News, 1926</h1><p id="su"></p>
+<nav role="tablist"><button role="tab" id="n1">Today’s game</button><button role="tab" id="n2">Crossword</button></nav></div>
+<svg viewBox="0 0 170 190" role="img" aria-label="A newsboy in a flat cap holding up a newspaper"><circle cx="96" cy="112" r="74" fill="#ffd034"/><path d="M52 190v-38q0-34 40-34t40 34v38z" fill="#0d565d"/><path d="M92 118q40 0 40 34v38h-24z" fill="#07363b"/><path d="M80 104h26v20q-13 10-26 0z" fill="#e6ab91"/><ellipse cx="94" cy="86" rx="25" ry="28" fill="#fff1e8"/><path d="M94 58q25 0 25 28t-25 28q14-10 14-28t-14-28z" fill="#ffd3bf"/><path d="M62 74q-2-32 34-32t32 30q-14-8-34-6l-38 12q-4-4 6-4z" fill="#17120f"/><ellipse cx="86" cy="101" rx="6" ry="7" fill="#17120f"/><circle cx="84" cy="86" r="2.6" fill="#17120f"/><circle cx="101" cy="86" r="2.6" fill="#17120f"/><path d="M58 156L36 84" stroke="#0d565d" stroke-width="19" stroke-linecap="round"/><circle cx="34" cy="76" r="10" fill="#fff1e8"/><g transform="rotate(-10 36 42)"><path d="M4 14h64v56H4z" fill="#fff"/><path d="M36 14h32v56H36z" fill="#fff1e8"/><path d="M9 20h54v8H9z" fill="#17120f"/><path d="M9 34h24v20H9z" fill="#0d565d"/><path d="M39 34h24M39 41h24M39 48h24M39 55h24M9 60h24" stroke="#17120f" stroke-width="2.4"/></g></svg></div></header>
+<main class="w" id="v1"></main>
+<main class="w wide" id="v2" hidden>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:12px"><h2 id="xt"></h2><span id="t" aria-label="Your time">0:00</span></div><p id="xs"></p>
+<div class="x"><div style="display:grid;gap:12px;align-content:start"><div id="g"></div><div class="bar" id="bar" aria-live="polite"></div><div class="kb" id="kb"></div>
+<div class="row" style="margin:0"><button id="h1">Give me a letter</button><button id="h2">Check my letters</button><button id="h3" hidden>Print it</button></div></div>
+<div><div id="done"></div><div class="cl" id="cl"></div></div></div></main>
+<footer><div class="w"><p id="src" style="margin:0 0 10px"></p><p style="margin:0">The true stories come from newspapers printed 100 years ago, researched and written with AI. Every one links to its source, and some sources give away what happened later. The fake headlines are made up by us.</p></div></footer>
+<section id="pr"></section>
+<script>
+{
+// ---------- settings ----------
+const LIVE=location.hostname.endsWith('github.io');
+const PREVIEW=!LIVE||location.hash==='#preview'; // every day is open in test copies, or at the live address with #preview
+const HOME='https://100yearslate.substack.com';
+const PLAY='https://100yearslate.github.io';
+// ---------- daily rounds ----------
+// h: the three headlines, f: which one is fake, fx: note on the fake.
+// q: two questions on the true stories, right answer first. s: story, u: source, n: source name.
+const OS='https://oregonnews.uoregon.edu/lccn/sn85042470/',AT='https://oregonnews.uoregon.edu/lccn/sn96088003/',CT='https://newspapers.digitalnc.org/lccn/sn92073201/';
+const DAYS={
+'1926-12-24':{h:['Lord now reads in bed with the light off','Dover hotels ask Channel swimmers to wash off the grease before dinner','Berlin stage show mocks America, and the ambassador may complain'],f:1,fx:'Nobody in Dover has said a word about the grease.',
+q:[{q:'How does Lord Grey read with the light off?',a:['He learned braille','He has a boy recite the page','He paints the letters with radium','He knows the books by heart'],s:'Lord Grey learned braille when he was in danger of going blind, and he has kept it up. Now he can put out the light, pull up the sheets and “literally read one’s self to sleep.”',u:'https://newspapers.lib.unb.ca/sites/default/files/serials/pdf/57/3549/3549-0001.pdf',n:'The Daily Mail, Fredericton, Dec 24, 1926'},
+{q:'In the Berlin show, New York police threaten to arrest a German visitor. How does he get out of it?',a:['He agrees to marry a girl he met in Central Park','He hands over his beer','He buys a car from the sergeant','He sings the American anthem'],s:'The revue is called “Oh, U.S.A.” Its Berliner meets a girl in Central Park, and the police give him a choice of marriage or arrest. American husbands come off no better. The country is nicknamed “Women’s Own Country.”',u:'https://newspapers.lib.unb.ca/sites/default/files/serials/pdf/57/3549/3549-0001.pdf',n:'The Daily Mail, Fredericton, Dec 24, 1926'}]},
+'1926-12-25':{h:['Oregon diners told it is good manners to chew gum between courses','Santa turns up without his sleigh bells and offers an excuse','Boston church sells its organ and buys a phonograph'],f:2,fx:'The organ is safe.',
+q:[{q:'What was Santa’s excuse for the missing bells?',a:['He came by air','They were stolen in Canada','The reindeer find them annoying','He pawned them to pay for toys'],s:'At a Christmas tree party in Salem, Oregon, Santa explained that his territory is now so large that he has to fly.',u:OS+'1926-12-25/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 25, 1926'},
+{q:'What flavor of gum are the diners supposed to chew?',a:['Mint from a local farming district','Prune, from the valley’s orchards','Pine, from the state’s forests','Clove, to hide the smell of drink'],s:'The Salem Chamber of Commerce announced that it “will be considered etiquette” to chew gum flavored with mint from Labish, just up the road. The Chamber may not be a neutral judge of manners.',u:OS+'1926-12-25/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 25, 1926'}]},
+'1926-12-26':{h:['London Zoo begs visitors to stop feeding the bears plum pudding','Boxing champion falls through the ice on his way to church','New mayor of Beverly Hills is thrown off his pony'],f:0,fx:'The bears had no complaints.',
+q:[{q:'What is the new mayor of Beverly Hills famous for?',a:['Telling jokes','Playing villains in films','Building racetracks','Robbing a train'],s:'He is Will Rogers, the cowboy comedian, and he was playing polo. The paper says he “landed in a heap in the most approved royal form.” He wasn’t hurt.',u:OS+'1926-12-28/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 28, 1926'},
+{q:'Gene Tunney was in a very deep lake in Maine. How did his friends keep him from going under?',a:['They made a human chain','They threw him a church bell rope','They laid a sled across the hole','They held him up with a hockey stick'],s:'The heavyweight champion of the world tried to jump a crack in the ice on Christmas morning and lost his footing. His friends hung on to him until more people came to pull him out. He was put to bed in a hotel.',u:'https://paperspast.natlib.govt.nz/newspapers/DOM19261227.2.76',n:'Dominion, New Zealand, Dec 27, 1926'}]},
+'1926-12-27':{h:['Fiddler dreams of a buried sapphire, digs, and finds it','Scientist grows hair on bald mice','Paris café starts charging customers by the hour for sitting down'],f:2,fx:'In Paris you may still sit all day over one coffee.',
+q:[{q:'There’s a catch with those bald mice. What is it?',a:['He made them bald in the first place','The hair fell out again by morning','Hair grew only on their tails','The hair came in bright white'],s:'Dr. Crew of Edinburgh made his mice lose their coats, then grew the fur back with material grafted from ordinary mice. He wants to know if the same thing could work on people. Bald men should probably not book a train yet.',u:CT+'1926-12-27/ed-1/seq-1/',n:'Concord Daily Tribune, Dec 27, 1926'},
+{q:'“Fiddling Jim” Corbin was offered $500 for his sapphire, about $9,500 today. What did he do?',a:['Turned it down','Took it and bought a better fiddle','Asked for the money in gold','Went to sleep to look for another'],s:'Corbin, from Franklin, North Carolina, says the dream showed him exactly where to dig in an old mine near his home. The stone has a Masonic emblem on its side, and experts can’t agree on how it got there.',u:CT+'1926-12-27/ed-1/seq-1/',n:'Concord Daily Tribune, Dec 27, 1926'}]},
+'1926-12-28':{h:['Kansas sheriff’s job goes to his wife','Ohio town fires its night watchman for snoring','Man stoops to pick up a lucky pin and regrets it at once'],f:1,fx:'Ohio’s watchmen are all awake, as far as we know.',
+q:[{q:'The law says the old sheriff has served too long to stay on. What is he still allowed to do?',a:['Work as his wife’s deputy','Keep the badge but not the gun','Run the jail kitchen','Take over after one month'],s:'Mrs. Frank Chase won the election in Kiowa County, where her husband has been sheriff for four years. He can’t hold the office any longer, but nothing stops her from hiring him.',u:CT+'1926-12-28/ed-1/seq-1/',n:'Concord Daily Tribune, Dec 28, 1926'},
+{q:'Albert Conklin bent down for the pin and hit his head on the post office. Which of these did NOT happen to him?',a:['He lost a tooth','His glasses broke','His suspenders snapped','His collar tore'],s:'His teeth are fine. Everything else went, and his hat blew into the street. Mr. Conklin, of Ladysmith, Wisconsin, now leaves pins where they are.',u:AT+'1926-12-28/ed-1/seq-1/ocr/',n:'Ashland Daily Tidings, Dec 28, 1926'}]},
+'1926-12-29':{h:['Chicago dentist hires a jazz trio to cover the sound of the drill','State library will not let the public borrow its books','Rio de Janeiro streetcars refuse men without a tie'],f:0,fx:'Chicago’s dentists work without music.',
+q:[{q:'A tie gets you on the streetcar in Rio. What else do you need for first class?',a:['A coat','A hat','Gloves','A letter from your employer'],s:'It gets hot in Rio, but rules are rules. Men need a collar and tie to ride at all, and a coat to ride in first class.',u:CT+'1926-12-29/ed-1/seq-1/',n:'Concord Daily Tribune, Dec 29, 1926'},
+{q:'One group is allowed to take books home from the North Carolina State Library. Who?',a:['State lawmakers','University professors','Church ministers','Newspaper editors'],s:'Everyone else has to read on the spot, and the doors close at five. The paper says the place is turning into “a book museum.” The people who could change the rule are the only ones it doesn’t bother.',u:CT+'1926-12-29/ed-1/seq-1/',n:'Concord Daily Tribune, Dec 29, 1926'}]},
+'1926-12-30':{h:['Swiss hotel asks a farmer to take the bells off his cows','Man, 97, turns down lunch because he gave it up 25 years ago','Giant strawberry from China is said to make you thinner'],f:0,fx:'The cows of Switzerland ring on.',
+q:[{q:'What was the lunch that John Voorhis, 97, turned down?',a:['A birthday party for a man of 96','His own retirement party','A free meal from the mayor','His great-grandson’s wedding'],s:'The birthday belonged to Ezra Meeker, president of the Oregon Trail Memorial Association. The two old men swapped stories, and then Mr. Voorhis left the food to the youngsters.',u:OS+'1926-12-30/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 30, 1926'},
+{q:'What else is odd about this “strawberry”?',a:['It grows on a tree','It has to be cooked for a day','It is blue','It has one large stone, like a peach'],s:'It arrived in San Francisco with $150,000 worth of rare fruit, looked after by Dr. Walter Swingle of the Department of Agriculture. He says it helps you lose weight and clears your skin. That does not sound like a strawberry either.',u:OS+'1926-12-30/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 30, 1926'}]},
+'1926-12-31':{h:['Earthquake shakes Seattle, but the university’s machine misses it','New York hotel will ring in the New Year at 9 p.m. for early sleepers','New soft drink will be made from prunes'],f:1,fx:'In New York, midnight is still at midnight.',
+q:[{q:'Why did the university’s earthquake recorder miss the earthquake?',a:['Its paper was being changed','It was switched off for the holidays','Somebody had leaned a ladder on it','It was out being repaired'],s:'The quake came at about ten in the morning, rattling windows and dishes all over Seattle. It picked the one moment when the machine had no paper in it.',u:OS+'1926-12-31/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 31, 1926'},
+{q:'The prune drink’s makers have a plan for all the leftover pits. What is it?',a:['Grind them into fertilizer','Pave the factory yard','Carve them into buttons','Burn them to heat the plant'],s:'The drink is called Prun-Port, it will cost five cents, and its promoter promises “a vitamin kick in every sip.” People who know prunes may be expecting a different kick.',u:OS+'1926-12-31/ed-1/seq-1/ocr/',n:'Oregon Statesman, Dec 31, 1926'}]},
+'1927-01-07':{h:['Vienna opera asks its audience to save the coughing for the intervals','Moscow couple are divorced in two minutes','California school runs its own hospital, with pupils as the nurses'],f:0,fx:'Vienna coughs whenever it likes.',
+q:[{q:'Only one half of a Moscow couple has to turn up for the divorce. How does the other half find out?',a:['A letter arrives','A policeman calls at the door','Their name is pinned up outside the bureau','They get a bill for the fee'],s:'Russia’s new marriage law came in on New Year’s Day. Either person can end a marriage just by asking, with no reason given, while waiting in line. So many people want one that the bureaus have doubled their clerks.',u:OS+'1927-01-07/ed-1/seq-1/ocr/',n:'Oregon Statesman, Jan 7, 1927'},
+{q:'About six children a day visit the school hospital near Bakersfield. What is waiting for them in the medicine cabinet?',a:['Castor oil','Mustard plasters','Cod liver oil','Smelling salts'],s:'The hospital has a bed, a first-aid chest and castor oil, which may explain why only six children a day report sick. Girl pupils are the nurses.',u:CT+'1927-01-07/ed-1/seq-1/',n:'Concord Daily Tribune, Jan 7, 1927'}]},
+'1927-01-08':{h:['Oregon drivers with one arm around a companion could be treated like drunks','Cincinnati barber offers free haircuts to anyone who beats him at checkers','Couple marry at 82 and 80'],f:1,fx:'In Cincinnati, you play checkers and you still pay.',
+q:[{q:'The Oregon plan came from a conference on motoring. What else does it want to ban?',a:['Stickers on windshields','Dogs in the front seat','Singing at the wheel','Hats that block the view'],s:'The state’s traffic chief wants one-arm drivers put in “the opprobrious class of the drunken driver.” The conference also wants most windshield stickers gone, so drivers can see where they aren’t looking.',u:OS+'1927-01-08/ed-1/seq-1/ocr/',n:'Oregon Statesman, Jan 8, 1927'},
+{q:'John Craig, 82, married Sarah Walker, 80, in Corvallis, Oregon. How did each of them first come west?',a:['He crossed the plains, she sailed around Cape Horn','He sailed around Cape Horn, she crossed the plains','They came in the same wagon train','They both came on the first railroad'],s:'She arrived in 1849 and he arrived in 1852, each with their parents. They took their time meeting at the altar. Four generations came to the wedding.',u:OS+'1927-01-08/ed-1/seq-1/ocr/',n:'Oregon Statesman, Jan 8, 1927'}]},
+'1927-01-09':{h:['Australia has a new apple that tastes of cucumber','Veterans’ club sets a penalty for its worst recruiters','Buffalo hotel hires a man to sleep in every bed'],f:2,fx:'In Buffalo, the guests still have to test the beds.',
+q:[{q:'What does the newspaper say the cucumber apple would be good for?',a:['Salads','Pies','Cooling sunburn','Feeding pigs'],s:'It is “particularly adapted for salads.” The paper doesn’t say who asked for an apple that tastes of cucumber.',u:OS+'1927-01-09/ed-1/seq-3/ocr/',n:'Oregon Statesman, Jan 9, 1927'},
+{q:'The American Legion in Salem, Oregon, has nine teams racing to sign up members. What happens to the two worst teams?',a:['They have to put on a play','They have to wash the winners’ cars','They have to cook a banquet for everyone','They have to march through town in aprons'],s:'The two worst teams must “stage a home talent play.” The next two get off lightly and only have to give a banquet. Nobody has said what the audience did wrong.',u:OS+'1927-01-09/ed-1/seq-1/ocr/',n:'Oregon Statesman, Jan 9, 1927'}]},
+'1927-01-10':{h:['Bull is found standing on top of a haystack','Customs men seize Christmas chocolates in Atlanta','Brooklyn church rings a bell when the sermon passes 20 minutes'],f:2,fx:'In Brooklyn, sermons end when they end.',
+q:[{q:'What was wrong with the chocolates?',a:['They were filled with whiskey','They had French lottery tickets inside','They were wrapped in rude pictures','They hid a set of diamonds'],s:'The bon-bons came from Paris as Christmas presents. The paper calls them the latest thing in bootlegging. A customs man has taken them all away, for the usual reasons, we’re sure.',u:'https://newspapers.digitalnc.org/lccn/sn91068271/1927-01-10/ed-1/seq-1/ocr',n:'The Concord Times, Jan 10, 1927'},
+{q:'Why was the bull up there?',a:['The river had flooded','He was hiding from a train','Students put him there as a joke','He ate his way up'],s:'He is a Hereford, near Nashville, and the water around his 18-foot haystack was 15 feet deep. The paper guesses that his main complaint was the “damp bad weather.”',u:'https://newspapers.digitalnc.org/lccn/sn91068271/1927-01-10/ed-1/seq-1/ocr',n:'The Concord Times, Jan 10, 1927'}]},
+'1927-01-11':{h:['English railways give up their red neckties','Denver bakery rents out its wedding cakes by the day','Fireman hears a cry of “Mamma!” from a crib in a smoky bedroom'],f:1,fx:'Denver’s brides must buy the whole cake.',
+q:[{q:'What did the fireman find in the crib?',a:['A doll','A parrot','A phonograph','A very annoyed cat'],s:'Charles Foster, of Joplin, Missouri, was feeling his way around the room when he touched the crib and it called for its mother. He shouted for a light. It was a life-sized doll, the kind that cries.',u:CT+'1927-01-11/ed-1/seq-1/',n:'Concord Daily Tribune, Jan 11, 1927'},
+{q:'Trainmen on some English lines had worn red ties for years. What was the idea?',a:['A tie could be waved to stop a train','Passengers could spot them in a crowd','Red hides the soot and the soup','The first chairman’s old school wore red'],s:'A railway director thought of it after trouble stopping a train. His men could whip off their ties and wave them as a danger signal. The new color is blue, which means nothing at all to a train driver.',u:CT+'1927-01-11/ed-1/seq-1/',n:'Concord Daily Tribune, Jan 11, 1927'}]},
+'1927-01-12':{h:['Library checks in a baby along with the parcels','Milwaukee bank puts a pianist in the lobby to calm the line','King George will not have short hair at court'],f:1,fx:'Milwaukee waits in silence.',
+q:[{q:'Whose idea was it to check the baby?',a:['The woman who runs the check room','The baby’s mother','A man waiting behind them','The head librarian'],s:'It happened in Asheville, North Carolina. The mother gave Mrs. Lunsford a sharp look, decided it wasn’t a bad idea, and handed over the baby. Then she went off to choose a book with both hands.',u:CT+'1927-01-12/ed-1/seq-1/',n:'Concord Daily Tribune, Jan 12, 1927'},
+{q:'Princess Arthur of Connaught has just had her hair cut short. How does she get past the King?',a:['She hides it under a tiara','She stays at the far end of the room','She says it was a doctor’s order','She visits when he is out hunting'],s:'She has a tiara that goes all the way around. Some ladies in waiting pinned on false hair until their own grew back. The Queen minds less than the King does, but finds the style very unbecoming.',u:CT+'1927-01-12/ed-1/seq-1/',n:'Concord Daily Tribune, Jan 12, 1927'}]},
+'1927-01-13':{h:['Barber shop porter wins back the world coffee-drinking title','Oregon senators vote to let people drive faster','Kentucky town names its new fire engine after the mayor’s wife'],f:2,fx:'As far as we know, no mayor’s wife was involved.',
+q:[{q:'Gust Comstock, of Fergus Falls, drank more than 80 cups of coffee in a day. How did the judges keep count?',a:['They dropped each empty cup into a sealed box','They weighed him every hour','They chalked it on the barber’s mirror','They charged him for each cup'],s:'He started at 7 in the morning and was aiming for 109 cups. He stopped with a “terrific headache,” having beaten two Texans who managed 71 and 73.',u:AT+'1927-01-13/ed-1/seq-1/ocr/',n:'Ashland Daily Tidings, Jan 13, 1927'},
+{q:'The limit on Oregon’s highways is 30 miles an hour. What do the senators want?',a:['35','40','45','50'],s:'They voted 24 to 4 for a daring 35. Senator Eddy was one of the four against. “We are killing too many people,” he said.',u:OS+'1927-01-13/ed-1/seq-1/ocr/',n:'Oregon Statesman, Jan 13, 1927'}]}
+};
+// ---------- weekly crossword ----------
+const XS=[{id:'1926-12-24',title:'The Christmas 1926 crossword',intro:'Some answers are in our Christmas issue. The rest you’ll have to work out.',link:HOME,
+grid:['BASE#CAGE','A#A#C#I#G','CONFORM#G','K#T#N###S','#DANCING#','L###E#U#P','O#EMPEROR','T#V#T#S#A','SLED#TERM'],
+clue:{BASE:'Safe place for a batter, or the bottom of a tree',CAGE:'Fresh air for a baby, Countess De La Warr style, comes with one of these',CONFORM:'Do as everybody else does. The Countess didn’t',DANCING:'Suspicious hobby for a missing person',EMPEROR:'Job that changed hands in Japan at 1:25 in the morning',SLED:'Christmas transport with a dog for an engine',TERM:'A word for a word, or a stretch at school',
+BACK:'Where Mrs. Christie is now, though without any answers',SANTA:'He breaks into every house in town and nobody calls the police',AIM:'Point, in two senses',EGGS:'Seventy cents for twelve',CONCEPT:'An idea wearing a good suit',NURSE:'Thanks to the padlock, she can take her eyes off the baby',LOTS:'Plenty, or what an auctioneer sells',PRAM:'What a British baby rides in',EVE:'Tonight, or the first woman with nothing to wear'}},
+{id:'1927-01-07',title:'The crossed lines crossword',intro:'Some answers are in this week’s issue. The rest you’ll have to work out.',link:HOME,
+grid:['CHEAT#C#R','A#G###A#I','LOGIC#BBC','L###O#L#H','#ACCUSES#','S#H#N###B','TIE#TRIAL','A#C###C#U','R#K#SWEDE'],
+clue:{CHEAT:'Do what got Mr. Risberg banned from baseball',LOGIC:'What the plan to poison the drinks seemed to have on paper',BBC:'British voice that went public on New Year’s Day',ACCUSES:'Points the finger, as Risberg did on Wednesday',TIE:'Office wear, or how the Rose Bowl finished',TRIAL:'An ordeal, or a judge’s day at work',SWEDE:'Risberg to his friends, or anybody from Stockholm',
+CALL:'Three minutes of this costs $75',EGG:'About three cents’ worth of breakfast',CABLE:'Until this week, the fastest way to say something to London',RICH:'Like anybody who phones London for a chat',COUNT:'Go through the sheep, or a man with a castle',STAR:'Belle Baker, or something shining over her theater',CHECK:'Eddie Collins kept his for ten years and brought it to the hearing',ICE:'The other thing people put in drinks. It’s safer',BLUE:'Like Irving Berlin’s skies'}}];
+const now100=(()=>{const d=new Date();return `${d.getFullYear()-100}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const X=(PREVIEW?XS:XS.filter(x=>x.id<=now100)).at(-1)||XS[0]; // the newest one that is out
+
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='hyl-game-1';let S={d:{},x:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0'),iso=(d,off=0)=>`${d.getFullYear()-off}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const nice=(k,o={month:'long',day:'numeric',year:'numeric'})=>parse(k).toLocaleDateString('en-US',o);
+const today=()=>iso(new Date(),100),keys=Object.keys(DAYS).sort();
+const open=()=>PREVIEW?keys:keys.filter(k=>k<=today());
+let day=DAYS[today()]?today():open().at(-1)||keys[0];
+// steady shuffle, so everybody sees the same order
+const order=(k,n,len)=>{let h=n+7;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(len).keys()];for(let i=len-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const res=k=>{const r=S.d[k]?.a||[];return[r[0]===DAYS[k]?.f,r[1]===0,r[2]===0].slice(0,r.length)};
+const doneDay=k=>S.d[k]?.a?.length===3;
+const counts=k=>doneDay(k)&&(PREVIEW||S.d[k].on);
+function streak(){let k=today();if(PREVIEW)k=keys.filter(counts).at(-1)||k;else if(!counts(k)){const d=parse(k);d.setDate(d.getDate()-1);k=iso(d)}let n=0;while(counts(k)){n++;const d=parse(k);d.setDate(d.getDate()-1);k=iso(d)}return n}
+const copy=async(b,t)=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches&&top===self){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);b.textContent='Copied, now paste it to a friend'}catch(e){if(e.name==='AbortError')return;let a=b.nextElementSibling;if(a?.tagName!=='TEXTAREA'){a=document.createElement('textarea');a.readOnly=true;a.rows=4;a.style.cssText='width:100%;font:16px Spectral,serif;padding:8px';b.after(a)}a.value=t;a.select()}};
+const ask=(l)=>`<aside><h3>${l}</h3><p>Every Thursday we send out the news from exactly 100 years ago, as if it just happened. It’s free.</p><a class="b" href="${HOME}/subscribe" target="_blank" rel="noopener">Get it by email</a></aside>`;
+const verdict=(ok,html)=>`<div class="v" tabindex="-1" id="ver"><h3>${ok}</h3>${html}</div>`;
+let view=0; // which question is on screen
+function paint(focus){
+ const D=DAYS[day],a=S.d[day]?.a||[],r=res(day);
+ const steps=`<div class="steps" aria-label="Question ${Math.min(view+1,3)} of 3">${[0,1,2].map(i=>`<i class="${i<r.length?(r[i]?'g':'x'):i===view?'n':''}"></i>`).join('')}<span>${nice(day,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</span></div>`;
+ let h='';
+ if(view===0){const ans=a.length>0;
+  h=`${steps}<h2>One of these headlines is a lie. Which one?</h2><div class="o">${D.h.map((t,i)=>`<button class="c ${ans?(i===D.f?'good':i===a[0]?'bad':'dim'):''}" data-i="${i}" ${ans?'disabled':''}>${esc(t)}${ans?`<small>${i===D.f?'Made up'+(a[0]===i?'. You got it.':'.'):i===a[0]?'Your guess, but this one really was in the news.':'Really was in the news.'}</small>`:''}</button>`).join('')}</div>`;
+  if(ans)h+=verdict(r[0]?'You spotted it.':'It fooled you.',`<p>${esc(D.fx)} The other two are real, and each has a question.</p>`)+`<button class="go" id="nx">Next question</button>`;
+ }else if(view<3){const Q=D.q[view-1],ans=a.length>view,o=order(day,view,4);
+  h=`${steps}<h2>${esc(Q.q)}</h2><div class="o q">${o.map(i=>`<button class="c ${ans?(i===0?'good':i===a[view]?'bad':'dim'):''}" data-i="${i}" ${ans?'disabled':''}>${esc(Q.a[i])}</button>`).join('')}</div>`;
+  if(ans)h+=verdict(r[view]?'Right.':'Not this time.',`<p>${esc(Q.s)}</p><p><a href="${Q.u}" target="_blank" rel="noopener">${esc(Q.n)}</a></p>`)+`<button class="go" id="nx">${view===2?'See my score':'Last question, and it’s harder'}</button>`;
+ }else{const n=r.filter(Boolean).length,dn=keys.filter(doneDay),tot=dn.reduce((s,k)=>s+res(k).filter(Boolean).length,0),st=streak();
+  h=`${steps}<h2>${['Fooled three times by people from 1926.','One right. The past is a strange place.','Two out of three. Very respectable.','Three out of three. Have you been there?'][n]}</h2><div class="score"><div><b>${n} / 3</b>today</div><div><b>${st}</b>day${st===1?'':'s'} in a row</div><div><b>${Math.round(100*tot/(3*dn.length))}%</b>right overall</div></div><div class="row"><button class="go" id="sh">Share my score</button></div>${ask('Want the rest of the news from 1926?')}<p id="cd"></p>`}
+ const O=open();if(O.length>1&&(view===3||PREVIEW))h+=`<h3 style="margin-top:26px">${PREVIEW?'Test copy: every day is open':'Missed a day?'}</h3><div class="days">${(PREVIEW?O:O.slice(-8)).map(k=>`<button data-k="${k}" ${k===day?'aria-current="true"':''}>${nice(k,{month:'short',day:'numeric'})}${doneDay(k)?` · ${res(k).filter(Boolean).length}/3`:''}</button>`).join('')}</div>`;
+ $('v1').innerHTML=h;
+ $('v1').querySelectorAll('.c').forEach(b=>b.onclick=()=>{(S.d[day]??={a:[]}).a.push(+b.dataset.i);if(S.d[day].a.length===3)S.d[day].on=day===today();save();paint();$('ver').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ $('v1').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{day=b.dataset.k;view=doneDay(day)?3:0;name();paint();scrollTo(0,0)});
+ if($('nx'))$('nx').onclick=()=>{view++;paint();$('v1').scrollIntoView()};
+ if($('sh'))$('sh').onclick=e=>copy(e.currentTarget,`Fake News, ${day.slice(0,4)} · ${nice(day,{month:'long',day:'numeric'})}\n${r.map(x=>x?'🟨':'⬛').join('')} ${r.filter(Boolean).length}/3${streak()>1?` · ${streak()} days in a row`:''}\n${PLAY}`);
+ tick();
+}
+function tick(){if($('cd')){const n=new Date(),t1=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),100),up=keys.find(k=>k>=t1);if(up!==t1){$('cd').textContent=up?`The next one arrives on ${nice(up,{month:'long',day:'numeric'})}.`:'';return}const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.floor((m-n)/6e4);$('cd').textContent=`The next one arrives in ${Math.floor(s/60)} hours and ${s%60} minutes.`}}
+setInterval(tick,3e4);
+
+// ---------- crossword engine ----------
+const N=9,G=X.grid,words=[],at={};let num=0;const nums={};
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(G[r][c]==='#')continue;
+ const A=(c===0||G[r][c-1]==='#')&&c<N-1&&G[r][c+1]!=='#',D=(r===0||G[r-1][c]==='#')&&r<N-1&&G[r+1][c]!=='#';
+ if(A||D){num++;nums[r*N+c]=num}
+ for(const[dir,yes,dr,dc]of[['A',A,0,1],['D',D,1,0]])if(yes){const cells=[];let y=r,x=c;while(y<N&&x<N&&G[y][x]!=='#'){cells.push(y*N+x);y+=dr;x+=dc}const w={n:num,dir,cells,ans:cells.map(k=>G[k/N|0][k%N]).join('')};words.push(w);cells.forEach(k=>(at[k]??={})[dir]=w)}}
+const list=[...words.filter(w=>w.dir==='A'),...words.filter(w=>w.dir==='D')];
+const Z=(S.x[X.id]??={l:{},t:0,h:0,c:0,hn:[]});let W=list[0],cur=W.cells[0],wrong=new Set();
+const sol=k=>G[k/N|0][k%N],cells=Object.keys(at).map(Number),clock=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
+$('xt').textContent=X.title;$('xs').textContent=X.intro;
+$('g').innerHTML=[...Array(N*N).keys()].map(k=>at[k]?`<button data-c="${k}" tabindex="-1"></button>`:'<div></div>').join('');
+const lab=w=>`${w.n} ${w.dir==='A'?'across':'down'}`;
+$('cl').innerHTML=['A','D'].map(d=>`<h3>${d==='A'?'Across':'<br>Down'}</h3>`+list.filter(w=>w.dir===d).map(w=>`<button data-w="${list.indexOf(w)}"><b>${w.n}</b> ${esc(X.clue[w.ans])} (${w.ans.length})</button>`).join('')).join('');
+$('kb').innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>`<div>${[...r].map(c=>`<button data-l="${c}">${c}</button>`).join('')}${i===2?'<button class="bk" data-l="<" aria-label="Delete">⌫</button>':''}</div>`).join('');
+function draw(){
+ $('g').querySelectorAll('button').forEach(b=>{const k=+b.dataset.c;b.className=k===cur?'on':W.cells.includes(k)?'l':'';if(wrong.has(k))b.classList.add('wr');if(Z.hn.includes(k))b.classList.add('hn');b.innerHTML=(nums[k]?`<s>${nums[k]}</s>`:'')+(Z.l[k]||'');b.setAttribute('aria-label',`Row ${(k/N|0)+1}, column ${k%N+1}, ${Z.l[k]||'empty'}`)});
+ $('bar').textContent=`${lab(W)}: ${X.clue[W.ans]} (${W.ans.length})`;
+ $('cl').querySelectorAll('button').forEach(b=>{const w=list[b.dataset.w];b.className=(w===W?'l ':'')+(w.cells.every(k=>Z.l[k])?'f':'')});
+ $('t').textContent=clock(Z.t);
+ $('h1').hidden=$('h2').hidden=!!Z.done;
+ if(Z.done&&!$('done').innerHTML){$('done').innerHTML=`<h2>Solved in ${clock(Z.t)}.</h2><p>${Z.h?`With ${Z.h} letter${Z.h>1?'s':''} from us.`:'And without any hints.'}</p><button class="go" id="xsh">Share my time</button>${ask('There’s a new crossword every Thursday')}`;
+  $('xsh').onclick=e=>copy(e.currentTarget,`100 Years Late crossword, ${nice(X.id)}\nSolved in ${clock(Z.t)}, ${Z.h?`${Z.h} hint${Z.h>1?'s':''}`:'no hints'}\n${PLAY}`)}
+}
+const go=(k,dir)=>{cur=k;W=at[k][dir]||at[k].A||at[k].D};
+function step(){const i=W.cells.indexOf(cur),nx=[...W.cells.slice(i+1),...W.cells.slice(0,i)].find(k=>!Z.l[k]);if(nx!=null)cur=nx;else{const s=list.indexOf(W);for(let j=1;j<list.length;j++){const w=list[(s+j)%list.length],e=w.cells.find(k=>!Z.l[k]);if(e!=null){W=w;cur=e;break}}}}
+function check(){if(cells.every(k=>Z.l[k]===sol(k))){Z.done=1;save();draw();$('done').scrollIntoView({block:'center'})}else if(cells.every(k=>Z.l[k]))$('bar').textContent='Full, but something is wrong. Try “Check my letters”.'}
+function type(l){if(Z.done)return;Z.go=1;wrong.delete(cur);
+ if(l==='<'){if(Z.l[cur]&&!Z.hn.includes(cur))delete Z.l[cur];else{const i=W.cells.indexOf(cur);if(i>0){cur=W.cells[i-1];wrong.delete(cur);if(!Z.hn.includes(cur))delete Z.l[cur]}}save();draw();return}
+ if(!Z.hn.includes(cur))Z.l[cur]=l;
+ const i=W.cells.indexOf(cur);if(i<W.cells.length-1&&!Z.l[W.cells[i+1]])cur=W.cells[i+1];else step();save();draw();check()}
+$('g').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.c;if(k===cur&&at[k].A&&at[k].D)W=W.dir==='A'?at[k].D:at[k].A;else go(k,W.dir);draw()};
+$('cl').onclick=e=>{const b=e.target.closest('button');if(!b)return;W=list[b.dataset.w];cur=W.cells.find(k=>!Z.l[k])??W.cells[0];draw();if(innerWidth<720)$('g').scrollIntoView({block:'start'})};
+$('kb').onclick=e=>{const b=e.target.closest('button');if(b)type(b.dataset.l)};
+$('h1').onclick=()=>{if(Z.l[cur]===sol(cur))step();if(Z.l[cur]===sol(cur)){const k=cells.find(k=>Z.l[k]!==sol(k));if(k==null)return;go(k,W.dir)}Z.go=1;Z.h++;Z.l[cur]=sol(cur);wrong.delete(cur);Z.hn.push(cur);step();save();draw();check()};
+$('h2').onclick=()=>{wrong=new Set(cells.filter(k=>Z.l[k]&&Z.l[k]!==sol(k)));draw();if(!wrong.size)$('bar').textContent='Everything so far is right.'};
+addEventListener('keydown',e=>{if($('v2').hidden||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA/.test(e.target.tagName))return;
+ if(/^[a-z]$/i.test(e.key)){type(e.key.toUpperCase());e.preventDefault()}else if(e.key==='Backspace'){type('<');e.preventDefault()}
+ else if(e.key.startsWith('Arrow')){const[dr,dc,d]={ArrowUp:[-1,0,'D'],ArrowDown:[1,0,'D'],ArrowLeft:[0,-1,'A'],ArrowRight:[0,1,'A']}[e.key];let r=cur/N|0,c=cur%N;do{r+=dr;c+=dc}while(r>=0&&r<N&&c>=0&&c<N&&!at[r*N+c]);if(at[r*N+c]&&r>=0&&r<N&&c>=0&&c<N)go(r*N+c,d);draw();e.preventDefault()}});
+setInterval(()=>{if(Z.go&&!Z.done&&!$('v2').hidden&&!document.hidden){Z.t++;$('t').textContent=clock(Z.t);if(Z.t%5===0)save()}},1000);
+if(top===self){$('h3').hidden=false;$('h3').onclick=()=>print()}
+$('pr').innerHTML=`<h1>100 Years Late</h1><p><b>${esc(X.title)}.</b> ${esc(X.intro)}</p><table>${G.map((r,y)=>`<tr>${[...r].map((c,x)=>c==='#'?'<td class="k"></td>':`<td>${nums[y*N+x]||''}</td>`).join('')}</tr>`).join('')}</table><div class="two">${['A','D'].map(d=>`<div><h3>${d==='A'?'Across':'Down'}</h3>${list.filter(w=>w.dir===d).map(w=>`<p><b>${w.n}</b> ${esc(X.clue[w.ans])} (${w.ans.length})</p>`).join('')}</div>`).join('')}</div><p style="margin-top:14px">Stuck? You can get hints in the online version. New crossword every Thursday, free, at 100yearslate.substack.com</p>`;
+
+// ---------- tabs ----------
+function show(){const c=location.hash==='#crossword';$('v1').hidden=c;$('v2').hidden=!c;$('n1').setAttribute('aria-selected',!c);$('n2').setAttribute('aria-selected',c);$('su').textContent=c?'A new one every Thursday.':'One lie and two true stories, every day.';if(c)draw()}
+$('n1').onclick=()=>{location.hash='headlines';show()};$('n2').onclick=()=>{location.hash='crossword';show()};addEventListener('hashchange',show);
+const name=()=>{$('ti').textContent='Fake News, '+day.slice(0,4);document.title=$('ti').textContent};name();
+view=doneDay(day)?3:Math.min(S.d[day]?.a.length||0,2);paint();show();
+}
+</script></body></html>
